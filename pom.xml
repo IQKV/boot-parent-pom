@@ -48,6 +48,7 @@
         <iqkv.foundation-misc-util.version>0.24.0</iqkv.foundation-misc-util.version>
         <iqkv.foundation-mybatis-util.version>0.24.5</iqkv.foundation-mybatis-util.version>
         <iqkv.foundation-audit.version>0.24.0</iqkv.foundation-audit.version>
+        <iqkv.foundation-usage.version>0.24.0</iqkv.foundation-usage.version>
         <iqkv.foundation-tenancy.version>0.24.9</iqkv.foundation-tenancy.version>
         <iqkv.foundation-mail.version>0.24.0</iqkv.foundation-mail.version>
         <iqkv.foundation-entitlement-plan-resolver-mvc.version>0.24.5</iqkv.foundation-entitlement-plan-resolver-mvc.version>
@@ -174,6 +175,11 @@
                 <groupId>com.iqkv</groupId>
                 <artifactId>foundation-audit-spi</artifactId>
                 <version>${iqkv.foundation-audit.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.iqkv</groupId>
+                <artifactId>foundation-usage-spi</artifactId>
+                <version>${iqkv.foundation-usage.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.iqkv</groupId>
