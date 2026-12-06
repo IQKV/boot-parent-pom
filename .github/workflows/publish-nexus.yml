@@ -37,6 +37,7 @@ jobs:
             -DskipTests \
             -s maven-settings.xml \
             -Dmaven.repo.local="${RUNNER_TEMP}/.m2/repository" \
+            -Dmaven.repository.credentialScope=strict \
             -Ddeployer.username="${{ secrets.NEXUS_DEPLOYER_USERNAME }}" \
             -Ddeployer.password="${{ secrets.NEXUS_DEPLOYER_PASSWORD }}" \
             -DaltDeploymentRepository="${REPO_ID}::${REPO_URL}"

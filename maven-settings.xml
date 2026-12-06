@@ -20,11 +20,6 @@
           xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.2.0
                               https://maven.apache.org/xsd/settings-1.2.0.xsd">
 
-  <!-- Local repository inside the named Docker volume (cloud_vps_20_maven_m2_cache).  -->
-  <!-- The runner mounts that volume at /app/.m2, and step containers inherit /app via  -->
-  <!-- DRONE_RUNNER_VOLUMES, so /root/.m2 → /app/.m2 bind keeps the cache shared.       -->
-  <localRepository>/root/.m2/repository</localRepository>
-
   <servers>
     <!-- Nexus deployer account — credentials provided at mvn invocation time. -->
     <server>
