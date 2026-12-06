@@ -15,27 +15,39 @@
     -Ddeployer.username=$NEXUS_DEPLOYER_USERNAME
     -Ddeployer.password=$NEXUS_DEPLOYER_PASSWORD
 -->
-<settings xmlns="http://maven.apache.org/SETTINGS/1.2.0"
+<settings xmlns="http://maven.apache.org/SETTINGS/1.3.0"
           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.2.0
-                              https://maven.apache.org/xsd/settings-1.2.0.xsd">
+          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.3.0
+                              https://maven.apache.org/xsd/settings-1.3.0.xsd">
 
   <servers>
-    <!-- Nexus deployer account — credentials provided at mvn invocation time. -->
+    <!-- Nexus deployer account — credentials provided at mvn invocation time.        -->
+    <!-- repositoryOrigins binds these credentials to the Nexus host. Maven 3.10       -->
+    <!-- credential scoping (origin/strict) needs it because deploy targets arrive via -->
+    <!-- -DaltDeploymentRepository, which is not counted as a declared repository.     -->
     <server>
       <id>kh-contrib-snapshots-repo</id>
       <username>${deployer.username}</username>
       <password>${deployer.password}</password>
+      <repositoryOrigins>
+        <repositoryOrigin>https://know-how.nexus</repositoryOrigin>
+      </repositoryOrigins>
     </server>
     <server>
       <id>kh-contrib-releases-repo</id>
       <username>${deployer.username}</username>
       <password>${deployer.password}</password>
+      <repositoryOrigins>
+        <repositoryOrigin>https://know-how.nexus</repositoryOrigin>
+      </repositoryOrigins>
     </server>
     <server>
       <id>kh-contrib-public-repo</id>
       <username>${deployer.username}</username>
       <password>${deployer.password}</password>
+      <repositoryOrigins>
+        <repositoryOrigin>https://know-how.nexus</repositoryOrigin>
+      </repositoryOrigins>
     </server>
   </servers>
 
