@@ -19,6 +19,11 @@ jobs:
           distribution: "temurin"
           cache: maven
 
+      - name: Prepare Maven local repository
+        run: |
+          mkdir -p "${RUNNER_TEMP}/.m2/repository"
+          echo "MAVEN_OPTS=-Dmaven.repo.local=${RUNNER_TEMP}/.m2/repository" >> "${GITHUB_ENV}"
+
       - name: Deploy to Nexus
         run: |
           if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
@@ -31,6 +36,7 @@ jobs:
           ./mvnw deploy -B \
             -DskipTests \
             -s maven-settings.xml \
+            -Dmaven.repo.local="${RUNNER_TEMP}/.m2/repository" \
             -Ddeployer.username="${{ secrets.NEXUS_DEPLOYER_USERNAME }}" \
             -Ddeployer.password="${{ secrets.NEXUS_DEPLOYER_PASSWORD }}" \
             -DaltDeploymentRepository="${REPO_ID}::${REPO_URL}"
