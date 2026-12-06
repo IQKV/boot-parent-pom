@@ -1,0 +1,36 @@
+name: Publish to Nexus
+
+on:
+  push:
+    branches:
+      - dev
+    tags:
+      - "*"
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          java-version: "25"
+          distribution: "temurin"
+          cache: maven
+
+      - name: Deploy to Nexus
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            REPO_ID="kh-contrib-releases-repo"
+            REPO_URL="https://know-how.nexus/repository/maven-releases"
+          else
+            REPO_ID="kh-contrib-snapshots-repo"
+            REPO_URL="https://know-how.nexus/repository/maven-snapshots"
+          fi
+          ./mvnw deploy -B \
+            -DskipTests \
+            -s maven-settings.xml \
+            -Ddeployer.username="${{ secrets.NEXUS_DEPLOYER_USERNAME }}" \
+            -Ddeployer.password="${{ secrets.NEXUS_DEPLOYER_PASSWORD }}" \
+            -DaltDeploymentRepository="${REPO_ID}::${REPO_URL}"
