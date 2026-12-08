@@ -26,4 +26,9 @@ jobs:
           cache: "maven"
 
       - name: Build and Test
-        run: ./mvnw clean verify
+        run: |
+          ./mvnw -B clean verify \
+            -s maven-settings.xml \
+            -Dmaven.repo.local="${HOME}/.m2/repository" \
+            -Ddeployer.username="${{ secrets.NEXUS_DEPLOYER_USERNAME }}" \
+            -Ddeployer.password="${{ secrets.NEXUS_DEPLOYER_PASSWORD }}"
