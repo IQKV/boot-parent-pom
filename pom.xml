@@ -51,7 +51,7 @@
         <iqkv.foundation-usage.version>0.24.1</iqkv.foundation-usage.version>
         <iqkv.foundation-tenancy.version>0.24.9</iqkv.foundation-tenancy.version>
         <iqkv.foundation-mail.version>0.24.0</iqkv.foundation-mail.version>
-        <iqkv.foundation-entitlement-plan-resolver-mvc.version>0.24.5</iqkv.foundation-entitlement-plan-resolver-mvc.version>
+        <iqkv.foundation-entitlement-plan-resolver-mvc.version>0.24.6</iqkv.foundation-entitlement-plan-resolver-mvc.version>
 
         <iqkv.docintelligence-venue.version>0.24.24</iqkv.docintelligence-venue.version>
 
