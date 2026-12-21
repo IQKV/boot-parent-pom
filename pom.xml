@@ -60,7 +60,7 @@
         <spring-ai.version>2.1.0</spring-ai.version>
 
 
-        <spring-cloud-dependencies.version>2026.0.0</spring-cloud-dependencies.version>
+        <spring-cloud-dependencies.version>2026.0.1</spring-cloud-dependencies.version>
         <spring-test.version>7.1.0</spring-test.version>
 
 
