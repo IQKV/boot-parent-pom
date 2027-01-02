@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-**boot-parent-pom** — Maven parent POM for all iQKV Foundation Spring Boot services. Manages the full platform dependency tree: Spring Boot 4.x, Spring Cloud, Jakarta EE, persistence, messaging, observability, testing, and all plugin versions.
+**boot-parent-pom** — Maven parent POM for all iQ Key Value Spring Boot services. Manages the full platform dependency tree: Spring Boot 4.x, Spring Cloud, Jakarta EE, persistence, messaging, observability, testing, and all plugin versions.
 
 **Key characteristics:**
 
